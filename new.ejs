@@ -1,0 +1,52 @@
+
+<% layout('../layout', { title: 'إضافة فعالية جديدة' }) %>
+<h1>إضافة فعالية جديدة</h1>
+<form class="form" method="post" action="/events">
+  <div><label>اسم الفعالية</label><input name="title" required/></div>
+  <div>
+    <label>نوع الفعالية</label>
+    <select name="type" required>
+      <option value="">اختيار...</option>
+      <option>مهرجان</option>
+      <option>مسرح</option>
+      <option>ملعب</option>
+      <option>تسجيل</option>
+      <option>مسابقة</option>
+      <option>فعالية خيرية مجانية</option>
+    </select>
+    <small>إذا اخترت مسرح/ملعب: ستتمكن لاحقًا من رفع/تحرير خريطة المقاعد وإضافة الفئات.</small>
+  </div>
+  <div><label>الوصف</label><textarea name="description" rows="4"></textarea></div>
+
+  <fieldset class="card">
+    <legend>بيانات المنظم</legend>
+    <div class="form">
+      <div><label>اسم المنظم</label><input name="organizer_name"/></div>
+      <div><label>جوال المنظم</label><input name="organizer_phone"/></div>
+      <div><label>بريد المنظم</label><input type="email" name="organizer_email"/></div>
+      <div><label>موقع المنظم</label><input name="organizer_website"/></div>
+      <div><label>اسم المسؤول</label><input name="manager_name"/></div>
+      <div><label>بريد المسؤول</label><input type="email" name="manager_email"/></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="card">
+    <legend>العناصر المرئية</legend>
+    <div class="form">
+      <div><label>أيقونة الفعالية (URL)</label><input name="event_icon_url"/></div>
+      <div><label>صورة الملصق/الإعلان (URL)</label><input name="poster_image_url"/></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="card">
+    <legend>الشروط والتواريخ</legend>
+    <div class="form">
+      <div><label>الشروط والأحكام</label><textarea name="terms_and_conditions" rows="3"></textarea></div>
+      <div><label>تاريخ/وقت البداية</label><input type="datetime-local" name="overall_start_at"/></div>
+      <div><label>تاريخ/وقت النهاية</label><input type="datetime-local" name="overall_end_at"/></div>
+      <div><label><input type="checkbox" name="auto_status_rule" checked/> تفعيل تغيير الحالة تلقائيًا</label></div>
+    </div>
+  </fieldset>
+
+  <button class="btn btn-primary" type="submit">حفظ الفعالية</button>
+</form>

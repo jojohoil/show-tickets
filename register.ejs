@@ -1,0 +1,15 @@
+
+<% layout('../layout', { title: 'تسجيل حساب جديد' }) %>
+<h1>تسجيل حساب جديد</h1>
+<form class="form" method="post" action="/auth/register">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+    <div><label>الاسم الأول</label><input name="first_name" required/></div>
+    <div><label>الاسم الأخير</label><input name="last_name" required/></div>
+  </div>
+  <div><label>البريد الإلكتروني</label><input type="email" name="email" required/></div>
+  <div><label>رقم الجوال</label><input name="phone"/></div>
+  <div><label>تاريخ الميلاد</label><input type="date" name="birthdate"/></div>
+  <div><label>كلمة المرور</label><input type="password" name="password" minlength="8" required/></div>
+  <button class="btn btn-primary" type="submit">إنشاء الحساب</button>
+</form>
+<p>لديك حساب؟ <a href="/auth/login">تسجيل الدخول</a></p>
